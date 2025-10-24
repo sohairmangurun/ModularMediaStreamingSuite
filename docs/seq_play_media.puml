@@ -1,0 +1,14 @@
+@startuml
+actor User
+participant App
+participant PlaybackController
+participant MediaSource
+participant Renderer
+
+User -> App: play(mediaId)
+App -> PlaybackController: play(mediaId)
+PlaybackController -> MediaSource: open(mediaId)
+MediaSource --> PlaybackController: Media
+PlaybackController -> Renderer: render(Media)
+Renderer -> Renderer: decode(); present()
+@enduml

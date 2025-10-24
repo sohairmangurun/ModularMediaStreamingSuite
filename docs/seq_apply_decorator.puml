@@ -1,0 +1,11 @@
+@startuml
+participant App
+participant PlaybackController
+participant SubtitleDecorator
+participant HardwareRenderer
+
+App -> PlaybackController: setRenderer(SubtitleDecorator(HardwareRenderer))
+PlaybackController -> SubtitleDecorator: render(media)
+SubtitleDecorator -> HardwareRenderer: render(media)
+HardwareRenderer -> HardwareRenderer: decode(); present()
+@enduml

@@ -1,0 +1,28 @@
+@startuml
+package core {
+  interface Media
+  interface MediaSource
+  interface Renderer
+  class PlaybackController
+}
+package sources {
+  class LocalFileSource
+}
+package renderer {
+  class SoftwareRenderer
+  class HardwareRenderer
+}
+package plugins {
+  abstract class RendererDecorator
+  class SubtitleDecorator
+}
+package playlists {
+  class Playlist
+}
+Renderer <|.. SoftwareRenderer
+Renderer <|.. HardwareRenderer
+RendererDecorator -|> Renderer
+RendererDecorator <|-- SubtitleDecorator
+PlaybackController "1" o-- Renderer
+PlaybackController "1" o-- MediaSource
+@enduml
